@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>Kashif Foods 2.0 | Luxury Fast Food Experience</title>
+  <meta name="description" content="Experience premium culinary artistry. Kashif Foods 2.0 offers cinematic dining, luxury fast food, 3D product previews, and rapid delivery. Satisfy your luxury cravings today.">
+  <meta name="keywords" content="luxury food, gourmet burger, kashif foods, premium fast food, 360 food viewer">
+  <meta name="author" content="Kashif Foods">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="Kashif Foods 2.0 | Luxury Fast Food Experience">
+  <meta property="og:description" content="Taste the premium difference. Dive into our interactive 3D menu and order the finest zinger burgers, hand-crafted wraps, and luxury fries.">
+  <meta property="og:type" content="website">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <svg viewBox="0 0 100 100" class="pulsate-logo">
+          <!-- Stylized Double K Logo -->
+          <path d="M25 15V85M25 50L65 15M35 42L70 85" stroke="#E31B23" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <span class="loader-text">KASHIF<span class="highlight">FOODS</span></span>
+      </div>
+      <div class="loader-bar-container">
+        <div id="loader-progress" class="loader-progress"></div>
+      </div>
+      <div class="loader-percentage" id="loader-percentage">0%</div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="custom-cursor-glow" class="custom-cursor-glow"></div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div class="scroll-progress-container">
+    <div id="scroll-progress" class="scroll-progress"></div>
+  </div>
+
+  <!-- HEADER / NAVBAR -->
+  <header id="navbar" class="navbar-container">
+    <div class="navbar-wrapper">
+      <!-- Logo Left -->
+      <a href="#" class="logo-link">
+        <div class="navbar-logo">
+          <svg viewBox="0 0 100 100" class="logo-svg">
+            <path d="M25 15V85M25 50L65 15M35 42L70 85" stroke="#E31B23" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="logo-text">KASHIF<span class="logo-highlight">FOODS</span></span>
+        </div>
+      </a>
+
+      <!-- Navigation Center -->
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="#" class="nav-link active" data-scroll="home">Home</a></li>
+          <li class="nav-item"><a href="#menu-section" class="nav-link" data-scroll="menu">Menu</a></li>
+          <li class="nav-item"><a href="#deals-section" class="nav-link" data-scroll="deals">Deals</a></li>
+          <li class="nav-item"><a href="#about-section" class="nav-link" data-scroll="about">About Us</a></li>
+          <li class="nav-item"><a href="#contact-section" class="nav-link" data-scroll="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Utility Icons Right -->
+      <div class="navbar-utilities">
+        <button id="search-trigger" class="utility-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" class="utility-icon">
+            <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </button>
+        <button id="account-trigger" class="utility-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" class="utility-icon">
+            <path d="M20 21C20 18.2386 16.4183 16 12 16C7.58172 16 4 18.2386 4 21M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+        <button id="cart-trigger" class="cart-btn" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" class="cart-icon-svg">
+            <path d="M3 3H5L5.4 5M5.4 5L7 13H17L18.6 5H5.4ZM7 13L6 17H17M9 20C9 20.5523 8.55228 21 8 21C7.44772 21 7 20.5523 7 20C7 19.4477 7.44772 19 8 19C8.55228 19 9 19.4477 9 20ZM17 20C17 20.5523 16.5523 21 16 21C15.4477 21 15 20.5523 15 20C15 19.4477 15.4477 19 16 19C16.5523 19 17 19.4477 17 20Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <span class="cart-amount-label">Rs. <span id="cart-btn-subtotal">0</span></span>
+          <span id="cart-count-badge" class="cart-count-badge">0</span>
+        </button>
+        
+        <!-- Mobile Menu Toggle -->
+        <button id="hamburger-menu" class="hamburger-btn" aria-label="Open Menu">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home-hero" class="hero-section">
+    <!-- Fluid background decoration -->
+    <div class="ambient-glow" id="hero-ambient-glow"></div>
+    <div class="smoke-particle-layer" id="smoke-container"></div>
+    
+    <div class="hero-grid-container">
+      
+      <!-- Left Column: Title & Headline -->
+      <div class="hero-text-col">
+        <h5 class="hero-tagline scroll-reveal">Craving Something Delicious?</h5>
+        <h1 class="hero-title scroll-reveal">
+          EVERY BITE, <br>
+          <span class="text-highlight">A BURST OF</span> <br>
+          FLAVOR!
+        </h1>
+        <p class="hero-subtitle scroll-reveal">
+          Fresh ingredients. Perfectly cooked. Delivered hot to your door. Experience fast food in its most luxurious form.
+        </p>
+        <div class="hero-ctas scroll-reveal">
+          <a href="#menu-section" class="btn btn-primary btn-glow">
+            Order Now
+            <svg viewBox="0 0 24 24" class="btn-arrow">
+              <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </a>
+          <a href="#deals-section" class="btn btn-outline">View Deals</a>
+        </div>
+      </div>
+
+      <!-- Center Column: Giant floating burger & radial glow -->
+      <div class="hero-showcase-col">
+        <div class="burger-radial-glow"></div>
+        <div class="showcase-burger-wrapper" id="hero-burger-wrapper">
+          <!-- Giant Hero Burger -->
+          <img src="images/hero/burger.png.png" alt="Signature Zinger Burger" class="hero-burger-img" id="hero-burger-img">
+          
+          <!-- Floating Premium Badge -->
+          <div class="floating-badge" id="hero-badge">
+            <svg viewBox="0 0 100 100" class="badge-text-svg">
+              <path id="badge-path" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+              <text font-family="'Space Grotesk', sans-serif" font-weight="700" fill="#FFFFFF" font-size="11.5" letter-spacing="1">
+                <textPath xlink:href="#badge-path">100% FRESH • GOURMET QUALITY •</textPath>
+              </text>
+            </svg>
+            <div class="badge-center-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#E31B23" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider indicators below burger -->
+        <div class="slider-indicators">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+        </div>
+      </div>
+
+      <!-- Right Column: How It Works & Preview Panels -->
+      <div class="hero-sidebar-col">
+        
+        <!-- How it works card -->
+        <div class="sidebar-card scroll-reveal">
+          <h4 class="sidebar-card-title text-highlight">HOW IT WORKS</h4>
+          
+          <ul class="how-it-works-list">
+            <li class="how-item">
+              <div class="how-icon-box">
+                <svg viewBox="0 0 24 24" class="how-icon" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+                  <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+                </svg>
+              </div>
+              <div class="how-details">
+                <h5>Hover</h5>
+                <p>Move your cursor over any item to see it come to life in 3D depth.</p>
+              </div>
+            </li>
+            <li class="how-item">
+              <div class="how-icon-box">
+                <svg viewBox="0 0 24 24" class="how-icon" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 11-.57-8.38l5.67-5.67"/>
+                </svg>
+              </div>
+              <div class="how-details">
+                <h5>Rotate</h5>
+                <p>Click on the item to open a full 360° interactive view.</p>
+              </div>
+            </li>
+            <li class="how-item">
+              <div class="how-icon-box">
+                <svg viewBox="0 0 24 24" class="how-icon" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="9" cy="21" r="1"/>
+                  <circle cx="20" cy="21" r="1"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+                </svg>
+              </div>
+              <div class="how-details">
+                <h5>Add to Cart</h5>
+                <p>Add your favorites, customize ingredients, and enjoy your luxury meal.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hover Preview Card -->
+        <div class="hover-preview-indicator-container scroll-reveal">
+          <div class="hover-preview-header">
+            <span class="preview-label">HOVER PREVIEW (DESKTOP)</span>
+            <span class="preview-note">Item lifts up, follows cursor & shows 3D depth</span>
+          </div>
+          <div class="luxury-preview-card" id="hero-preview-tilt-card">
+            <div class="card-glow-overlay"></div>
+            <img src="images/hero/burger.png.png" alt="Zinger preview" class="preview-card-img">
+            <div class="preview-card-info">
+              <h4>Zinger Burger</h4>
+              <div class="preview-card-bottom">
+                <span class="preview-price">Rs. 650</span>
+                <button class="preview-add-btn" aria-label="Quick Add">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Badges Row -->
+    <div class="hero-bottom-badges">
+      <div class="badge-item scroll-reveal">
+        <div class="badge-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <h6>Premium Quality</h6>
+          <p>Hand-crafted ingredients</p>
+        </div>
+      </div>
+      <div class="badge-item scroll-reveal">
+        <div class="badge-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 13l4 4L19 7M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+          </svg>
+        </div>
+        <div>
+          <h6>Hygienic & Safe</h6>
+          <p>Zero compromises</p>
+        </div>
+      </div>
+      <div class="badge-item scroll-reveal">
+        <div class="badge-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h6>Fast Delivery</h6>
+          <p>Hot food in 30 minutes</p>
+        </div>
+      </div>
+      <div class="badge-item scroll-reveal">
+        <div class="badge-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+          </svg>
+        </div>
+        <div>
+          <h6>Best Price</h6>
+          <p>Unmatched premium value</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT & STATS SECTION -->
+  <section id="about-section" class="about-section">
+    <div class="section-container">
+      <div class="about-grid">
+        <div class="about-text-content scroll-reveal">
+          <h5 class="section-tagline">OUR LEGACY</h5>
+          <h2 class="section-title">THE ART OF LUXURY FAST FOOD</h2>
+          <p class="about-paragraph">
+            At Kashif Foods 2.0, we have reimagined fast food as a luxurious culinary experience. Founded on the values of gourmet quality, premium ingredients, and theatrical preparation, our culinary curators blend premium chicken fillets, custom brioche buns, and signature house sauces.
+          </p>
+          <p class="about-paragraph">
+            Every bite is carefully balanced, creating a symphony of flavors and textures that dance on your palate. Experience what happens when raw passion meets technical culinary mastery.
+          </p>
+          <a href="#menu-section" class="btn btn-outline">Explore Our Craft</a>
+        </div>
+        
+        <!-- Stats list with dynamic count-up -->
+        <div class="about-stats-container scroll-reveal">
+          <div class="stat-card">
+            <h3 class="stat-number" data-target="15">0</h3>
+            <span class="stat-label">Years of Excellence</span>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number" data-target="50">0</h3>
+            <span class="stat-label">Luxury Branches</span>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number" data-target="120">0</h3>
+            <span class="stat-label">Gourmet Chefs</span>
+          </div>
+          <div class="stat-card">
+            <h3 class="stat-number" data-target="99">0</h3>
+            <span class="stat-label">% Guest Satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="why-choose-section">
+    <div class="section-container">
+      <div class="section-header center scroll-reveal">
+        <h5 class="section-tagline">WHY KASHIF FOODS</h5>
+        <h2 class="section-title">THE STANDARDS OF EXCELLENCE</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card scroll-reveal">
+          <div class="why-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3>Premium Quality</h3>
+          <p>Every single ingredient undergoes a strict selection process to ensure Michelin-level street eats.</p>
+        </div>
+
+        <div class="why-card scroll-reveal">
+          <div class="why-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 3v10M12 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3>Fresh Ingredients</h3>
+          <p>No frozen shortcuts. Farm-to-kitchen daily deliveries ensure maximum crispness and deep rich flavor profile.</p>
+        </div>
+
+        <div class="why-card scroll-reveal">
+          <div class="why-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3>Lightning Fast Delivery</h3>
+          <p>Our bespoke thermodynamic delivery containers keep your burgers hot and fries beautifully crisp.</p>
+        </div>
+
+        <div class="why-card scroll-reveal">
+          <div class="why-icon-container">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </div>
+          <h3>The Finest Taste</h3>
+          <p>Exclusive blends of premium spices and slow-cooked sauces crafted specifically for food connoisseurs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CATEGORIES -->
+  <section class="categories-section">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h5 class="section-tagline">CATEGORIES</h5>
+        <h2 class="section-title">BROWSE THE ARCHIVES</h2>
+      </div>
+
+      <div class="categories-carousel scroll-reveal">
+        <div class="category-slide-card active" data-category="all">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🍔</span>
+          <h4>All Items</h4>
+        </div>
+        <div class="category-slide-card" data-category="burgers">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🍔</span>
+          <h4>Gourmet Burgers</h4>
+        </div>
+        <div class="category-slide-card" data-category="fries">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🍟</span>
+          <h4>Crispy Fries</h4>
+        </div>
+        <div class="category-slide-card" data-category="rice">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🍚</span>
+          <h4>Singaporean Rice</h4>
+        </div>
+        <div class="category-slide-card" data-category="wraps">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🌯</span>
+          <h4>Premium Wraps</h4>
+        </div>
+        <div class="category-slide-card" data-category="drinks">
+          <div class="category-card-glow"></div>
+          <span class="category-icon-box">🥤</span>
+          <h4>Artisan Drinks</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu-section" class="menu-section">
+    <div class="section-container">
+      <div class="menu-controls-row scroll-reveal">
+        <div class="menu-title-area">
+          <h5 class="section-tagline">OUR SELECTION</h5>
+          <h2 class="section-title">OUR MENU</h2>
+        </div>
+        
+        <!-- Filter Controls -->
+        <div class="menu-filter-buttons">
+          <button class="filter-btn active" data-filter="all">All Items</button>
+          <button class="filter-btn" data-filter="burgers">Burgers</button>
+          <button class="filter-btn" data-filter="deals">Deals</button>
+          <button class="filter-btn" data-filter="fries">Fries</button>
+          <button class="filter-btn" data-filter="rice">Rice</button>
+          <button class="filter-btn" data-filter="wraps">Wraps</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="menu-grid" id="menu-grid">
+        <!-- Products will be injected via JS, but we also include hardcoded HTML representation for SEO and immediate fallback loading -->
+        
+        <!-- Product 1 -->
+        <div class="food-card scroll-reveal" data-id="zinger-burger" data-category="burgers deals" data-price="650">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/hero/burger.png.png" alt="Zinger Burger" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-text">4.9</span>
+            </div>
+            <h4 class="food-title">Zinger Burger</h4>
+            <p class="food-description">Crispy chicken fillet, fresh lettuce, and mayo sauce on a toasted sesame bun.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 650</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="food-card scroll-reveal" data-id="chicken-burger" data-category="burgers" data-price="600">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/burgers/burger1.png" alt="Chicken Burger" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★☆</span>
+              <span class="rating-text">4.8</span>
+            </div>
+            <h4 class="food-title">Chicken Burger</h4>
+            <p class="food-description">Juicy grilled chicken patty, cheddar cheese, crisp lettuce, tomato, and secret sauce.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 600</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="food-card scroll-reveal" data-id="beef-burger" data-category="burgers" data-price="650">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/burgers/burger1.png" alt="Beef Burger" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-text">4.7</span>
+            </div>
+            <h4 class="food-title">Beef Burger</h4>
+            <p class="food-description">Premium double beef patty, melted cheddar, pickles, onions, and classic burger sauce.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 650</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="food-card scroll-reveal" data-id="pizza-fries" data-category="fries" data-price="650">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/fries/fries.png" alt="Pizza Fries" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-text">4.9</span>
+            </div>
+            <h4 class="food-title">Pizza Fries</h4>
+            <p class="food-description">Golden French fries loaded with pizza sauce, mozzarella cheese, pepperoni, and olives.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 650</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="food-card scroll-reveal" data-id="singaporean-rice" data-category="rice deals" data-price="850">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/rice/rice.png" alt="Singaporean Rice" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-text">4.8</span>
+            </div>
+            <h4 class="food-title">Singaporean Rice</h4>
+            <p class="food-description">Layers of flavored rice, stir-fried noodles, vegetables, chicken, and creamy signature sauce.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 850</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="food-card scroll-reveal" data-id="thrill-zinger-burger" data-category="burgers" data-price="700">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/hero/burger.png.png" alt="Thrill Zinger Burger" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★★</span>
+              <span class="rating-text">5.0</span>
+            </div>
+            <h4 class="food-title">Thrill Zinger Burger</h4>
+            <p class="food-description">Extra large crispy chicken fillet, double cheese, jalapeños, and spicy mayo.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 700</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="food-card scroll-reveal" data-id="classic-wrap" data-category="wraps" data-price="550">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/wraps/wrap.png" alt="Classic Wrap" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★☆</span>
+              <span class="rating-text">4.6</span>
+            </div>
+            <h4 class="food-title">Classic Wrap</h4>
+            <p class="food-description">Toasted tortilla loaded with crispy chicken strips, fresh lettuce, and garlic mayo.</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 550</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="food-card scroll-reveal" data-id="cold-drink" data-category="drinks" data-price="150">
+          <div class="card-glow-element"></div>
+          <button class="wishlist-btn" aria-label="Add to Wishlist">
+            <svg viewBox="0 0 24 24" class="heart-icon">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+          </button>
+          <div class="food-card-img-wrap">
+            <img src="images/drinks/drink.png" alt="Cold Drink" class="food-card-img">
+          </div>
+          <div class="food-card-details">
+            <div class="food-card-rating">
+              <span class="star-rating">★★★★☆</span>
+              <span class="rating-text">4.5</span>
+            </div>
+            <h4 class="food-title">Cold Drink</h4>
+            <p class="food-description">Chilled carbonated soft drink served with ice (Pepsi, Coke, or Sprite).</p>
+            <div class="food-card-footer">
+              <span class="food-price">Rs. 150</span>
+              <button class="add-to-cart-btn-circle" aria-label="Add to Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE 360° VIEWER MODAL (ON CLICK) -->
+  <div id="viewer-modal" class="viewer-modal-backdrop">
+    <div class="viewer-modal-container">
+      <button class="viewer-close-btn" id="viewer-close" aria-label="Close Viewer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="viewer-modal-body">
+        
+        <!-- Viewer Left: Thumbnails -->
+        <div class="viewer-thumbnails-panel">
+          <div class="thumb-card active" data-angle="0">
+            <img src="images/hero/burger.png.png" alt="Zinger front">
+          </div>
+          <div class="thumb-card" data-angle="90">
+            <img src="images/burgers/burger1.png" alt="Zinger side">
+          </div>
+          <div class="thumb-card" data-angle="180">
+            <img src="images/hero/burger.png.png" alt="Zinger back" style="transform: scaleX(-1);">
+          </div>
+          <div class="thumb-card" data-angle="270">
+            <img src="images/burgers/burger1.png" alt="Zinger detailed" style="filter: brightness(1.2);">
+          </div>
+        </div>
+
+        <!-- Viewer Center: Large Interactive 3D Mock Area -->
+        <div class="viewer-interactive-panel">
+          <div class="viewer-header-info">
+            <h3 id="viewer-product-title">Zinger Burger</h3>
+            <span id="viewer-product-price" class="viewer-price-tag">Rs. 650</span>
+          </div>
+
+          <div class="interactive-canvas-container" id="canvas-drag-area">
+            <div class="burger-3d-glow"></div>
+            <!-- Dynamic rotated model image -->
+            <img id="viewer-main-img" src="images/hero/burger.png.png" alt="360 Food View" class="interactive-burger-model">
+            
+            <div class="drag-hint">
+              <svg viewBox="0 0 24 24" class="hand-drag-icon">
+                <path d="M15 18H9M12 2v10M12 12l-3-3M12 12l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>DRAG TO ROTATE</span>
+            </div>
+            
+            <!-- Floating control elements -->
+            <div class="canvas-controls">
+              <button id="viewer-zoom-in" aria-label="Zoom In">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 9v6m-3-3h6m-9 0a9 9 0 1118 0 9 9 0 01-18 0z"/></svg>
+              </button>
+              <button id="viewer-zoom-out" aria-label="Zoom Out">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12h6m-9 0a9 9 0 1118 0 9 9 0 01-18 0z"/></svg>
+              </button>
+              <button id="viewer-maximize" aria-label="Fullscreen">
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom: Ingredients listing with icons -->
+          <div class="viewer-ingredients-section">
+            <h5>Ingredients</h5>
+            <div class="ingredients-list-grid">
+              <div class="ingredient-pill">
+                <span class="ing-icon">🍞</span>
+                <span class="ing-name">Sesame Bun</span>
+              </div>
+              <div class="ingredient-pill">
+                <span class="ing-icon">🍗</span>
+                <span class="ing-name">Crispy Chicken</span>
+              </div>
+              <div class="ingredient-pill">
+                <span class="ing-icon">🧀</span>
+                <span class="ing-name">Cheddar Cheese</span>
+              </div>
+              <div class="ingredient-pill">
+                <span class="ing-icon">🥬</span>
+                <span class="ing-name">Lettuce</span>
+              </div>
+              <div class="ingredient-pill">
+                <span class="ing-icon">🥣</span>
+                <span class="ing-name">Mayo Sauce</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Viewer Right: Add to Cart Panel -->
+        <div class="viewer-checkout-panel">
+          <div class="panel-card">
+            <h4>Customize Order</h4>
+            <p class="panel-desc">Select quantity and custom options below to place your order directly.</p>
+            
+            <div class="checkout-item-qty">
+              <span class="qty-label">Quantity:</span>
+              <div class="quantity-controller">
+                <button class="qty-btn" id="viewer-qty-minus">−</button>
+                <span class="qty-number" id="viewer-qty-val">1</span>
+                <button class="qty-btn" id="viewer-qty-plus">+</button>
+              </div>
+            </div>
+            
+            <div class="custom-options">
+              <span class="option-label">Extra Cheese (Rs. 50)</span>
+              <label class="switch">
+                <input type="checkbox" id="opt-cheese">
+                <span class="slider-round"></span>
+              </label>
+            </div>
+            <div class="custom-options">
+              <span class="option-label">Spicy Jalapeños (Rs. 30)</span>
+              <label class="switch">
+                <input type="checkbox" id="opt-jalapenos">
+                <span class="slider-round"></span>
+              </label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="checkout-total-row">
+              <span>Total Price</span>
+              <span id="viewer-total-price" class="text-highlight">Rs. 650</span>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-glow" id="viewer-add-to-cart">
+              <svg viewBox="0 0 24 24" class="btn-cart-svg">
+                <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED DEALS / COMBOS -->
+  <section id="deals-section" class="deals-section">
+    <div class="section-container">
+      <div class="section-header center scroll-reveal">
+        <h5 class="section-tagline">DEALS</h5>
+        <h2 class="section-title">THE CINEMATIC COMBOS</h2>
+      </div>
+
+      <div class="deals-grid">
+        <!-- Deal 1 -->
+        <div class="deal-card scroll-reveal">
+          <div class="deal-glow"></div>
+          <span class="deal-badge">SAVE 15%</span>
+          <div class="deal-image-wrapper">
+            <img src="images/hero/burger.png.png" alt="Double Zinger Combo">
+          </div>
+          <div class="deal-content">
+            <h3>Double Zinger Combo</h3>
+            <p>2 Gourmet Zinger Burgers + Large Pizza Fries + 1.5L Soft Drink. The ultimate treat for food lovers.</p>
+            <div class="deal-prices">
+              <span class="old-price">Rs. 1,750</span>
+              <span class="new-price">Rs. 1,499</span>
+            </div>
+            <button class="btn btn-primary btn-block btn-deal-add" data-id="double-zinger-combo" data-name="Double Zinger Combo" data-price="1499">Get Combo</button>
+          </div>
+        </div>
+
+        <!-- Deal 2 -->
+        <div class="deal-card scroll-reveal">
+          <div class="deal-glow"></div>
+          <span class="deal-badge">SAVE 20%</span>
+          <div class="deal-image-wrapper">
+            <img src="images/burgers/burger1.png" alt="Solo Feaster Combo">
+          </div>
+          <div class="deal-content">
+            <h3>Solo Feaster Combo</h3>
+            <p>1 Chicken Burger + 1 Regular Fries + 350ml Chilled Soft Drink. Tailored for late-night food cravings.</p>
+            <div class="deal-prices">
+              <span class="old-price">Rs. 950</span>
+              <span class="new-price">Rs. 759</span>
+            </div>
+            <button class="btn btn-primary btn-block btn-deal-add" data-id="solo-feaster-combo" data-name="Solo Feaster Combo" data-price="759">Get Combo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="testimonials-section">
+    <div class="section-container">
+      <div class="section-header center scroll-reveal">
+        <h5 class="section-tagline">TESTIMONIALS</h5>
+        <h2 class="section-title">WHAT GUESTS SAY</h2>
+      </div>
+
+      <div class="testimonials-carousel-wrapper scroll-reveal" id="testimonials-slider">
+        <!-- Testimonial 1 -->
+        <div class="testimonial-slide active">
+          <div class="testi-glow"></div>
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "Kashif Foods 2.0 has set a benchmark for luxury fast food. The Zinger Burger was extremely juicy, hot, and packed with layers of crisp textures. The 3D viewer model let me customize extra cheese in style. Outstanding!"
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">AR</div>
+            <div class="author-info">
+              <h4>Abdul Rahim</h4>
+              <span>Food Connoisseur</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-slide">
+          <div class="testi-glow"></div>
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "The Singaporean Rice was a sensory explosion. Layers of perfectly spiced rice topped with crispy noodles and creamy sauce. The delivery arrived 10 minutes early and the food was steaming hot. 10/10 recommendation!"
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">FK</div>
+            <div class="author-info">
+              <h4>Fatimah Khan</h4>
+              <span>Gourmet Critic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-slide">
+          <div class="testi-glow"></div>
+          <div class="testi-rating">★★★★★</div>
+          <p class="testi-text">
+            "Unbelievable quality. The beef burger was cooked to absolute perfection. Their dark-themed luxury web design makes ordering feel premium. This isn't just fast food; it's culinary theatre."
+          </p>
+          <div class="testi-author">
+            <div class="author-avatar">SZ</div>
+            <div class="author-info">
+              <h4>Shahid Zaman</h4>
+              <span>Daily Customer</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="testi-controls">
+          <button class="testi-arrow prev" id="testi-prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button class="testi-arrow next" id="testi-next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASONRY GALLERY -->
+  <section class="gallery-section">
+    <div class="section-container">
+      <div class="section-header scroll-reveal">
+        <h5 class="section-tagline">GALLERY</h5>
+        <h2 class="section-title">THE CULINARY CINEMA</h2>
+      </div>
+
+      <div class="gallery-masonry scroll-reveal">
+        <div class="gallery-item item-wide">
+          <img src="images/hero/burger.png.png" alt="Gourmet Burger Crafting">
+          <div class="gallery-overlay">
+            <h4>The Signature Craft</h4>
+            <span>House Blend Zinger</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/fries/fries.png" alt="Golden Fries">
+          <div class="gallery-overlay">
+            <h4>Triple Fried</h4>
+            <span>Pizza Fries Loaded</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/drinks/drink.png" alt="Cold mocktail">
+          <div class="gallery-overlay">
+            <h4>Artisan Cold Brew</h4>
+            <span>Premium Refreshment</span>
+          </div>
+        </div>
+        <div class="gallery-item item-tall">
+          <img src="images/rice/rice.png" alt="Singaporean Rice detailed">
+          <div class="gallery-overlay">
+            <h4>Sizzling Grains</h4>
+            <span>Singaporean Rice</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/wraps/wrap.png" alt="Chicken Wrap cutting">
+          <div class="gallery-overlay">
+            <h4>Foil Wrapped Crisp</h4>
+            <span>Chicken Roll wrap</span>
+          </div>
+        </div>
+        <div class="gallery-item item-wide">
+          <img src="images/burgers/burger1.png" alt="Double Patty Stack">
+          <div class="gallery-overlay">
+            <h4>The Flame Grill</h4>
+            <span>Charcoal Beef Patty</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER SECTION -->
+  <section class="newsletter-section">
+    <div class="newsletter-glow-blob"></div>
+    <div class="section-container">
+      <div class="newsletter-wrapper scroll-reveal">
+        <h2>JOIN THE KASHIF INSIDERS</h2>
+        <p>Subscribe to receive exclusive deals, secret menu updates, and invitations to private luxury tasting sessions.</p>
+        
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Enter your premium email" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary btn-glow">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact-section" class="contact-section">
+    <div class="section-container">
+      <div class="contact-grid">
+        
+        <!-- Contact details left -->
+        <div class="contact-info scroll-reveal">
+          <h5 class="section-tagline">LOCATIONS</h5>
+          <h2 class="section-title">CONNECT WITH US</h2>
+          <p class="contact-desc">Visit one of our luxury outlets or get in touch for custom gourmet catering options.</p>
+          
+          <ul class="contact-details-list">
+            <li>
+              <div class="contact-icon-box">📍</div>
+              <div>
+                <h5>Our Mansion Headquarters</h5>
+                <p>Block 4, Gulshan-e-Iqbal, Karachi, Pakistan</p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon-box">📞</div>
+              <div>
+                <h5>Reservation & Inquiries</h5>
+                <p>+92 (21) 111-KASHIF (527443)</p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon-box">✉️</div>
+              <div>
+                <h5>Premium Support</h5>
+                <p>curators@kashiffoods.com</p>
+              </div>
+            </li>
+            <li>
+              <div class="contact-icon-box">⏰</div>
+              <div>
+                <h5>Opening Hours</h5>
+                <p>Mon - Sun: 12:00 PM - 03:00 AM (Late Night Service)</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact form right -->
+        <div class="contact-form-container scroll-reveal">
+          <form class="premium-form" id="contact-form">
+            <h3 class="form-title">Send a Message</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-name">Your Name</label>
+                <input type="text" id="contact-name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label for="contact-email">Your Email</label>
+                <input type="email" id="contact-email" placeholder="john@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject</label>
+              <input type="text" id="contact-subject" placeholder="Catering, feedback, reservation" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Your Message</label>
+              <textarea id="contact-message" rows="5" placeholder="How can we elevate your dining experience?" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-glow">Send Message</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Embedded map placeholder -->
+      <div class="map-placeholder scroll-reveal">
+        <div class="map-glow"></div>
+        <div class="map-inner">
+          <span>📍 EMBEDDED MAP PLACEHOLDER (BLOCK 4, GULSHAN-E-IQBAL, KARACHI)</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SHOPPING CART SLIDE-OUT DRAWER -->
+  <div id="cart-drawer" class="cart-drawer-backdrop">
+    <div class="cart-drawer-container">
+      <div class="cart-drawer-header">
+        <h3>Shopping Bag (<span id="cart-items-count">0</span>)</h3>
+        <button id="cart-close-btn" class="cart-close-btn" aria-label="Close Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Content -->
+      <div class="cart-drawer-body">
+        <!-- Empty State -->
+        <div id="cart-empty-state" class="cart-empty-state">
+          <div class="empty-icon-box">🛍️</div>
+          <h4>Your bag is empty</h4>
+          <p>Treat yourself with something delicious from our premium menu list.</p>
+          <a href="#menu-section" class="btn btn-primary btn-glow" id="cart-empty-cta">Browse Menu</a>
+        </div>
+
+        <!-- Loaded items -->
+        <div id="cart-items-list" class="cart-items-list">
+          <!-- Dynamic cart items will go here -->
+        </div>
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal-val">Rs. <span id="cart-subtotal">0</span></span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Luxury Delivery ( thermodynamic )</span>
+          <span class="cart-delivery-val" id="cart-delivery">Rs. 150</span>
+        </div>
+        <div class="divider"></div>
+        <div class="cart-summary-row total">
+          <span>Grand Total</span>
+          <span class="cart-grandtotal-val">Rs. <span id="cart-grandtotal">0</span></span>
+        </div>
+
+        <button class="btn btn-primary btn-block btn-glow checkout-action-btn" id="checkout-action-btn">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="search-overlay" class="search-overlay">
+    <button class="search-close-btn" id="search-close" aria-label="Close Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="search-overlay-content">
+      <div class="search-input-wrapper">
+        <input type="text" id="search-input" placeholder="Type to search premium delicacies..." autocomplete="off">
+        <span class="search-bar-border"></span>
+      </div>
+      
+      <!-- Instant Search Results Grid -->
+      <div class="search-results-container">
+        <h4 id="search-results-heading" class="results-heading">Start typing to search...</h4>
+        <div class="search-results-grid" id="search-results-grid">
+          <!-- Filtered items injected here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-glow-radial"></div>
+    <div class="section-container">
+      
+      <div class="footer-grid">
+        <!-- Col 1: Brand Info -->
+        <div class="footer-brand">
+          <a href="#" class="logo-link">
+            <div class="navbar-logo">
+              <svg viewBox="0 0 100 100" class="logo-svg">
+                <path d="M25 15V85M25 50L65 15M35 42L70 85" stroke="#E31B23" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <span class="logo-text">KASHIF<span class="logo-highlight">FOODS</span></span>
+            </div>
+          </a>
+          <p class="brand-desc">Reimagining fast food. Crafted for culinary luxury, delivered with cinematic perfection.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" class="social-icon" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" class="social-icon" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" class="social-icon" fill="currentColor"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation Links -->
+        <div class="footer-links-col">
+          <h4>Menu Links</h4>
+          <ul>
+            <li><a href="#home-hero">Signature Hero</a></li>
+            <li><a href="#menu-section">Premium Menu</a></li>
+            <li><a href="#deals-section">Cinematic Combos</a></li>
+            <li><a href="#about-section">Our Legacy</a></li>
+            <li><a href="#contact-section">Reach Out</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Support Links -->
+        <div class="footer-links-col">
+          <h4>Privacy & Terms</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Delivery Standards</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Opening Info -->
+        <div class="footer-links-col">
+          <h4>Operating Hours</h4>
+          <ul class="operating-hours">
+            <li><span>Monday - Friday</span> <span>12:00 PM - 03:00 AM</span></li>
+            <li><span>Saturday - Sunday</span> <span>11:00 AM - 04:00 AM</span></li>
+            <li><span>Delivery Service</span> <span>24 Hours Continuous</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Copyright Area -->
+      <div class="footer-bottom-row">
+        <span>© 2026 Kashif Foods 2.0. All Rights Reserved. Designed for Luxury.</span>
+        <span>Karachi, Pakistan</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Javascript File -->
+  <script src="script.js"></script>
+</body>
+</html>
