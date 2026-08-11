@@ -15,7 +15,7 @@ Contact / inquiry section for customers
 
 🌐 Live Demo
 
-https://your-deployment-link.netlify.app](https://kashif-foods-rho.vercel.app/
+https://kashif-foods-rho.vercel.app/
 
 👤 Author
 
